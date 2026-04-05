@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First Website</title>
+</head><style>
+    body {
+        background-color: rgb(173, 230, 190);
+        font-div {
+    margin: 30px;
+    padding: 20px;
+}family: Arial;
+        text-align: center;
+    }
+
+    h1 {
+        color: rgb(53, 0, 139);
+    }
+</style>
+
+<body>
+    <div>
+    <h1>Draco footwears</h1>
+    <p>We make clean and quality shoes </p>
+    </div>
+
+    <div>
+        <h2>Our product</h2>
+    <img src="images/shoe.jpg" width="200">
+
+    </div>
+
+    <div>
+<a href="order now">draco footwears.com</a>
+<button>Contact me..dracofred77@gmail.com</button>
+</div>
+
+<div>
+    <button onclick="showMessage()">Order now</button>
+
+    <script>
+        function showMessage() {
+            alert("Thanks for your interest! DM to order 🔥");
+        }
+    </script>
+    </div>
+
+    <div>
+<script>
+function changeText() {
+    document.getElementById("title").innerHTML = "placed order";
+}
+</script>
+</div>
+
+<div>
+<h1>My Shoe Store 👟</h1>
+
+<img id="shoeImage" src="images/shoe.jpg" width="200">
+
+<br><br>
+
+<button onclick="changeImage()">Change Shoe</button>
+
+<div>
+<script>
+function changeImage() {
+    document.getElementById("shoeImage").src = "images/shoe2.jpg";
+}
+</script>
+</div>
+
+<div id="box" style="padding:20px; background:white;">
+    <h1>Light Mode ☀️</h1>
+</div>
+
+<button onclick="toggleMode()">Switch Mode</button>
+
+<script>
+function toggleMode() {
+    let box = document.getElementById("box");
+
+    if (box.style.backgroundColor === "black") {
+        box.style.backgroundColor = "white";
+        box.style.color = "white";
+        box.innerHTML = "<h1>light mode☀️</h1>";
+    } else {
+        box.style.backgroundColor = "black";
+        box.style.color = "white";
+        box.innerHTML = "<h1>Dark Mode 🌙</h1>";
+    }
+}
+</script>
+</div>
+
+<div>
+<body style="text-align:center; font-family:Arial;">
+
+<h1>Post Likes ❤️</h1>
+
+<h1 id="count">0</h1>
+
+<button onclick="like()">❤️ Like</button>
+
+<script>
+let likes = 0;
+
+function like() {
+    likes = likes + 1;
+    document.getElementById("count").innerText = likes;
+}
+</script>
+</div>
+
+<div>
+
+</div>
+
+<div>
+<body style="text-align:center; font-family:Arial;">
+
+<h1>Post ❤️ System</h1>
+
+<h1>Likes: <span id="count">0</span></h1>
+
+<button onclick="toggleLike()" id="btn">❤️ Like</button>
+
+<script>
+let likes = 0;
+let liked = false;
+
+function toggleLike() {
+    let btn = document.getElementById("btn");
+
+    if (liked === false) {
+        likes = likes + 1;
+        liked = true;
+        btn.innerText = "💔 Unlike";
+    } else {
+        likes = likes - 1;
+        liked = false;
+        btn.innerText = "❤️ Like";
+    }
+
+    document.getElementById("count").innerText = likes;
+}
+</script>
+</div>
+
+<div>
+<body style="font-family:Arial; text-align:center;">
+
+<h1>Mini Feed 🔥</h1>
+
+<div>
+    <h2>Post 1</h2>
+    <p>Nice shoe design 👟</p>
+    <button onclick="likePost(1)">❤️ Like</button>
+    <span id="like1">0</span>
+</div>
+
+<hr>
+
+<div>
+    <h2>Post 2</h2>
+    <p>New sneaker drop 🔥</p>
+    <button onclick="likePost(2)">❤️ Like</button>
+    <span id="like2">0</span>
+</div>
+
+<hr>
+
+<div>
+    <h2>Post 3</h2>
+    <p>Street fashion 👕</p>
+    <button onclick="likePost(3)">❤️ Like</button>
+    <span id="like3">0</span>
+</div>
+
+<script>
+let likes = {
+    1: 0,
+    2: 0,
+    3: 0
+};
+
+function likePost(postId) {
+    likes[postId] = likes[postId] + 1;
+    document.getElementById("like" + postId).innerText = likes[postId];
+}
+</script>
+</div>
+
+<div>
+<body style="font-family:Arial; text-align:center;">
+
+<h1>Mini Social App 🔥</h1>
+
+<input id="postText" placeholder="Write a post...">
+<button onclick="addPost()">Post</button>
+
+<div id="feed"></div>
+
+<script>
+let posts = [];
+
+function addPost() {
+    let text = document.getElementById("postText").value;
+
+    if (text === "") return;
+
+    let post = {
+        id: Date.now(),
+        text: text,
+        likes: 0,
+        liked: false
+    };
+
+    posts.push(post);
+    document.getElementById("postText").value = "";
+    renderPosts();
+}
+
+function renderPosts() {
+    let feed = document.getElementById("feed");
+    feed.innerHTML = "";
+
+    posts.forEach(post => {
+        feed.innerHTML += `
+            <div style="border:1px solid #ccc; margin:10px; padding:10px;">
+                <p>${post.text}</p>
+                <button onclick="toggleLike(${post.id})">
+                    ${post.liked ? "💔 Unlike" : "❤️ Like"}
+                </button>
+                <span> ${post.likes} likes</span>
+            </div>
+        `;
+    });
+}
+
+function toggleLike(id) {
+    posts = posts.map(post => {
+        if (post.id === id) {
+            if (post.liked) {
+                post.likes--;
+                post.liked = false;
+            } else {
+                post.likes++;
+                post.liked = true;
+            }
+        }
+        return post;
+    });
+
+    renderPosts();
+}
+</script>
+</div>
+
+<div>
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>My App</title>
+</head>
+<body>
+
+<h1>My Posts App 🔥</h1>
+
+<input id="title" placeholder="Enter post title">
+<button onclick="addPost()">Add Post</button>
+
+<ul id="list"></ul>
+
+<script>
+async function getPosts() {
+    const res = await fetch("fetch("https://my-backend-app-yn0r.onrender.com/posts");
+    const data = await res.json();
+
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    data.forEach(post => {
+        let li = document.createElement("li");
+        li.innerText = post.title;
+        list.appendChild(li);
+    });
+}
+
+async function addPost() {
+    let title = document.getElementById("title").value;
+
+    await fetch("http://your-backend-app.onreader.com/posts", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ title })
+    });
+
+    getPosts();
+}
+
+getPosts();
+</script>
+
+
+<<script>
+async function getPosts() {
+    const res = await fetch("https://my-backend-app-yn0r.onrender.com/posts");
+    const data = await res.json();
+
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    data.forEach(post => {
+        let li = document.createElement("li");
+        li.innerText = post.title;
+        list.appendChild(li);
+    });
+}
+
+async function addPost() {
+    const title = document.getElementById("title").value;
+
+    await fetch("https://my-backend-app-yn0r.onrender.com/posts", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ title })
+    });
+
+    document.getElementById("title").value = "";
+    getPosts(); // refresh list
+}
+
+getPosts()
+</script> 
